@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Delete program | Mentally Healthy{% endblock %}
+
+{% block content %}
+    <section class="auth-card">
+        <p class="eyebrow">Administration</p>
+        <h1>Delete program?</h1>
+        <p class="form-intro">Delete “{{ program.title }}”? This will also remove its join requests.</p>
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            <button class="button button-full button-danger" type="submit">Delete program</button>
+        </form>
+        <p class="auth-footer"><a href="{% url 'staff_program_list' %}">Cancel</a></p>
+    </section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Кіру | Өзгеріске қадам{% endblock %}
+
+{% block content %}
+    <section class="auth-card">
+        <p class="eyebrow">Қош келдің</p>
+        <h1>Кіру</h1>
+        <p class="form-intro">Жалғастыру үшін пайдаланушы аты мен құпиясөзіңді енгіз.</p>
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+            <button class="button button-full" type="submit">Кіру</button>
+        </form>
+        <p class="auth-footer">Алғаш рет кіріп тұрсың ба? <a href="{% url 'signup' %}">Тіркелу</a></p>
+    </section>
+{% endblock %}

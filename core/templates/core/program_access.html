@@ -1,0 +1,63 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ program.title }} | Өзгеріске қадам{% endblock %}
+
+{% block content %}
+    <section class="page-section">
+        <p class="eyebrow">Сенің 7 күндік практикумың</p>
+        <h1>{{ program.title }}</h1>
+        <p class="section-intro">
+            Бағдарламаға {{ program.duration_days }} күн бойы қол жеткізе аласың. Аяқталу уақыты:
+            {{ join_request.ends_at|date:"d.m.Y H:i" }}.
+        </p>
+        <div class="program-overview">
+            <div class="progress-heading">
+                <h2>Менің ілгерілеуім</h2>
+                <span>{{ completed_days }} / 7 күн</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Аяқталған күндер" aria-valuenow="{{ completed_days }}" aria-valuemin="0" aria-valuemax="7">
+                <span style="width: {{ progress_percent }}%"></span>
+            </div>
+            <p>Күндер кезекпен ашылады. Келесі күнге өту үшін алдымен ағымдағы күнді аяқта.</p>
+        </div>
+        <p>
+            <a class="button button-secondary" href="{{ workbook_url }}">Жұмыс дәптерінің 24 бетін қарау / басып шығару</a>
+        </p>
+        <div class="day-list">
+            {% for day in days %}
+                <article class="day-card{% if not day.unlocked %} day-card-locked{% endif %}">
+                    <div class="day-card-copy">
+                        <p class="eyebrow">{{ day.number }}-күн · {{ day.theme }}</p>
+                        <h2>{{ day.title }}</h2>
+                        <p>{{ day.goal }}</p>
+                    </div>
+                    <div class="day-card-action">
+                        {% if day.completed %}
+                            <span class="completion-status">Аяқталды</span>
+                        {% elif not day.unlocked %}
+                            <span class="day-lock-note">Алдыңғы күнді аяқтаған соң ашылады</span>
+                        {% endif %}
+                        {% if day.unlocked %}
+                            <a class="button button-small" href="{% url 'program_day' program.id day.number %}">
+                                {% if day.completed %}Қайта қарау{% else %}Бастау{% endif %}
+                            </a>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+        {% if all_days_completed %}
+            <section class="program-completion">
+                <h2>Бағдарламаны аяқтадың!</h2>
+                <p>Толтырған жұмыс дәптеріңді PDF ретінде сақтай аласың.</p>
+                <a class="button" href="{{ workbook_url }}?print=1">Аяқталған дәптерді PDF ретінде сақтау</a>
+            </section>
+        {% endif %}
+        <p class="disclaimer">{{ disclaimer }}</p>
+        <p class="muted">Жауаптарың жеке сақталады. Бір уақытта тек бір бағдарламаға қатысуға болады.</p>
+        <form method="post" action="{% url 'leave_program' program.id %}">
+            {% csrf_token %}
+            <button class="button button-danger" type="submit">Бағдарламадан шығу</button>
+        </form>
+    </section>
+{% endblock %}

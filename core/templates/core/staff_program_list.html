@@ -1,0 +1,35 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Manage programs | Mentally Healthy{% endblock %}
+
+{% block content %}
+    <section class="page-section">
+        <div class="admin-page-heading">
+            <div>
+                <p class="eyebrow">Administration</p>
+                <h1>Manage programs</h1>
+            </div>
+            <a class="button" href="{% url 'staff_program_create' %}">Add program</a>
+        </div>
+
+        {% if programs %}
+            <div class="program-list">
+                {% for program in programs %}
+                    <article class="program-card admin-program-card">
+                        <div>
+                            <h2>{{ program.title }}</h2>
+                            <p>{{ program.duration_days }} days</p>
+                            <p>{{ program.description|default:"No description yet." }}</p>
+                        </div>
+                        <div class="admin-actions">
+                            <a class="button button-small button-secondary" href="{% url 'staff_program_edit' program.id %}">Edit</a>
+                            <a class="button button-small button-danger" href="{% url 'staff_program_delete' program.id %}">Delete</a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-state">There are no programs yet.</p>
+        {% endif %}
+    </section>
+{% endblock %}

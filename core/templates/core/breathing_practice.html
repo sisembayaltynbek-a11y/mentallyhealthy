@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Тыныс алу жаттығуы | Өзгеріске қадам{% endblock %}
+
+{% block content %}
+    <section class="page-section breathing-page">
+        <p class="eyebrow">Қалаған кезіңде</p>
+        <h1>Тыныс алу жаттығуы</h1>
+        <p class="section-intro">Бес айналым бойы 4 секунд жай дем ал да, 6 секунд жай дем шығар. Демді ұстап тұру қажет емес.</p>
+
+        <div class="breathing-practice" data-breathing-practice>
+            <div class="breathing-orb" data-breathing-orb aria-hidden="true">
+                <div class="breathing-orb-content">
+                    <span data-breathing-visual-label>Дайын</span>
+                    <span class="breathing-countdown" data-breathing-countdown></span>
+                </div>
+            </div>
+            <p class="breathing-instruction" data-breathing-instruction role="status" aria-live="polite">
+                Дайын болғанда «Бастау» түймесін бас.
+            </p>
+            <p class="breathing-progress" data-breathing-progress>Шамамен 50 секунд</p>
+            <div class="breathing-actions">
+                <button class="button" type="button" data-breathing-start>Бастау</button>
+                <button class="button button-secondary" type="button" data-breathing-stop disabled>Тоқтату</button>
+            </div>
+            <p class="breathing-hint">Егер жайсыздық сезсең, бірден тоқтап, қалыпты тынысыңа орал. Жаттығуды қалағаныңша қайта бастай аласың.</p>
+        </div>
+
+        <p class="breathing-access-note">Бұл жаттығу тіркелуді немесе бағдарламаға қосылуды қажет етпейді және бір бағдарлама шектеуіне әсер етпейді.</p>
+        <a class="text-link" href="{% url 'programs' %}">← Бағдарламаларға оралу</a>
+    </section>
+{% endblock %}

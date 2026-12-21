@@ -1,0 +1,25 @@
+databases:
+  - name: mentallyhealthy-db
+    databaseName: mentallyhealthy
+    user: mentallyhealthy
+    plan: free
+
+services:
+  - type: web
+    name: mentallyhealthy
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn mentallyhealthy.wsgi:application
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mentallyhealthy-db
+          property: connectionString

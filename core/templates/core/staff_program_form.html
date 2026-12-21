@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ page_title }} | Mentally Healthy{% endblock %}
+
+{% block content %}
+    <section class="auth-card">
+        <p class="eyebrow">Administration</p>
+        <h1>{{ page_title }}</h1>
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button button-full" type="submit">Save program</button>
+        </form>
+        <p class="auth-footer"><a href="{% url 'staff_program_list' %}">Back to programs</a></p>
+    </section>
+{% endblock %}

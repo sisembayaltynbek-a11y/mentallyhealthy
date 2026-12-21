@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Тіркелу | Өзгеріске қадам{% endblock %}
+
+{% block content %}
+    <section class="auth-card">
+        <p class="eyebrow">Бастау</p>
+        <h1>Тіркелгі жасау</h1>
+        <p class="form-intro">Пайдаланушы атын және сенімді құпиясөзді таңда.</p>
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button button-full" type="submit">Тіркелу</button>
+        </form>
+        <p class="auth-footer">Тіркелгің бар ма? <a href="{% url 'login' %}">Кіру</a></p>
+    </section>
+{% endblock %}

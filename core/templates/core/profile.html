@@ -1,0 +1,177 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Профиль | Өзгеріске қадам{% endblock %}
+
+{% block content %}
+    <section
+        class="page-section profile-card profile-theme-{{ profile.accent }}"
+        data-profile-preview
+        data-default-name="{{ fallback_name }}"
+    >
+        <p class="eyebrow">Тіркелгің</p>
+        <h1>Профилің</h1>
+        <p class="profile-privacy-note">Бұл профиль жеке. Ақпаратың басқа қолданушыларға көрсетілмейді.</p>
+
+        <section class="profile-preview">
+            <div class="profile-banner profile-banner-{{ profile.banner }}" data-profile-banner>
+                <div class="profile-avatar-frame profile-frame-{{ profile.frame }}" data-profile-frame>
+                    <span class="profile-avatar profile-avatar-{{ profile.avatar }}" data-profile-avatar aria-hidden="true">{{ avatar_option.icon }}</span>
+                </div>
+            </div>
+            <div class="profile-preview-content">
+                <h2 data-profile-name>{{ display_name }}</h2>
+                <p class="profile-handle">
+                    <span data-profile-handle>@{{ profile.handle }}</span>
+                    <span data-profile-pronouns>{% if profile.pronouns %} · {{ profile.pronouns }}{% endif %}</span>
+                </p>
+                <p class="profile-bio" data-profile-bio>{% if profile.bio %}{{ profile.bio }}{% else %}Өзің туралы қысқаша жаз.{% endif %}</p>
+                <p class="profile-location" data-profile-location>{{ profile.location }}</p>
+                {% if profile.interests %}
+                    <ul class="profile-tags" data-profile-interests>
+                        {% for interest in profile.interests %}<li>{{ interest }}</li>{% endfor %}
+                    </ul>
+                {% else %}
+                    <ul class="profile-tags" data-profile-interests></ul>
+                {% endif %}
+                <div class="profile-links" data-profile-links>
+                    {% if profile.website_url %}<a href="{{ profile.website_url }}" target="_blank" rel="noopener noreferrer">Веб-сайт</a>{% endif %}
+                    {% if profile.instagram_url %}<a href="{{ profile.instagram_url }}" target="_blank" rel="noopener noreferrer">Instagram</a>{% endif %}
+                    {% if profile.telegram_url %}<a href="{{ profile.telegram_url }}" target="_blank" rel="noopener noreferrer">Telegram</a>{% endif %}
+                    {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+                </div>
+            </div>
+        </section>
+
+        <dl class="profile-details">
+            <div>
+                <dt>Пайдаланушы аты</dt>
+                <dd>{{ user.username }}</dd>
+            </div>
+            <div>
+                <dt>Электрондық пошта</dt>
+                <dd>{{ user.email|default:"Көрсетілмеген" }}</dd>
+            </div>
+        </dl>
+
+        <form method="post" class="profile-form" data-profile-form>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <fieldset class="profile-form-section">
+                <legend>Көрінісің</legend>
+                <div class="profile-field">
+                    <span class="profile-field-label">{{ form.avatar.label }}</span>
+                    <div class="avatar-preset-grid">
+                        {% for option in avatar_options %}
+                            <label class="avatar-preset-option" for="{{ form.avatar.id_for_label }}_{{ option.value }}">
+                                <input
+                                    id="{{ form.avatar.id_for_label }}_{{ option.value }}"
+                                    type="radio"
+                                    name="{{ form.avatar.html_name }}"
+                                    value="{{ option.value }}"
+                                    {% if form.avatar.value == option.value %}checked{% endif %}
+                                    required
+                                >
+                                <span class="avatar-preset-icon" aria-hidden="true">{{ option.icon }}</span>
+                                <span>{{ option.label }}</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                    {% for error in form.avatar.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+
+                <div class="profile-form-grid">
+                    <div class="profile-field">
+                        <label for="{{ form.frame.id_for_label }}">{{ form.frame.label }}</label>
+                        {{ form.frame }}
+                        {% for error in form.frame.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="profile-field">
+                        <label for="{{ form.banner.id_for_label }}">{{ form.banner.label }}</label>
+                        {{ form.banner }}
+                        {% for error in form.banner.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="profile-field">
+                        <label for="{{ form.accent.id_for_label }}">{{ form.accent.label }}</label>
+                        {{ form.accent }}
+                        {% for error in form.accent.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="profile-form-section">
+                <legend>Есім және қысқаша ақпарат</legend>
+                <div class="profile-form-grid">
+                    <div class="profile-field">
+                        <label for="{{ form.display_name.id_for_label }}">{{ form.display_name.label }}</label>
+                        {{ form.display_name }}
+                        {% for error in form.display_name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="profile-field">
+                        <label for="{{ form.handle.id_for_label }}">{{ form.handle.label }}</label>
+                        {{ form.handle }}
+                        {% if form.handle.help_text %}<p class="field-help">{{ form.handle.help_text }}</p>{% endif %}
+                        {% for error in form.handle.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                </div>
+                <div class="profile-field">
+                    <label for="{{ form.bio.id_for_label }}">{{ form.bio.label }}</label>
+                    {{ form.bio }}
+                    {% if form.bio.help_text %}<p class="field-help">{{ form.bio.help_text }}</p>{% endif %}
+                    {% for error in form.bio.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+                <div class="profile-form-grid">
+                    <div class="profile-field">
+                        <label for="{{ form.pronouns.id_for_label }}">{{ form.pronouns.label }}</label>
+                        {{ form.pronouns }}
+                        {% for error in form.pronouns.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="profile-field">
+                        <label for="{{ form.location.id_for_label }}">{{ form.location.label }}</label>
+                        {{ form.location }}
+                        {% for error in form.location.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="profile-form-section">
+                <legend>Сілтемелер</legend>
+                <p class="field-help">Тек өзің бөліскің келетін сілтемелерді қос.</p>
+                <div class="profile-form-grid">
+                    <div class="profile-field">
+                        <label for="{{ form.website_url.id_for_label }}">{{ form.website_url.label }}</label>
+                        {{ form.website_url }}
+                        {% for error in form.website_url.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="profile-field">
+                        <label for="{{ form.instagram_url.id_for_label }}">{{ form.instagram_url.label }}</label>
+                        {{ form.instagram_url }}
+                        {% for error in form.instagram_url.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="profile-field">
+                        <label for="{{ form.telegram_url.id_for_label }}">{{ form.telegram_url.label }}</label>
+                        {{ form.telegram_url }}
+                        {% for error in form.telegram_url.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="profile-field">
+                        <label for="{{ form.github_url.id_for_label }}">{{ form.github_url.label }}</label>
+                        {{ form.github_url }}
+                        {% for error in form.github_url.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="profile-form-section">
+                <legend>Қызығушылықтар</legend>
+                <div class="profile-field">
+                    <label for="{{ form.interests.id_for_label }}">{{ form.interests.label }}</label>
+                    {{ form.interests }}
+                    {% if form.interests.help_text %}<p class="field-help">{{ form.interests.help_text }}</p>{% endif %}
+                    {% for error in form.interests.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+            </fieldset>
+
+            <button class="button" type="submit">Профильді сақтау</button>
+        </form>
+    </section>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ day.title }} | Өзгеріске қадам{% endblock %}
+
+{% block content %}
+    <section class="page-section program-day-page">
+        <div class="program-day-links">
+            <a class="text-link" href="{% url 'open_program' program.id %}">← Бағдарламаға оралу</a>
+            <a class="text-link" href="{% url 'program_workbook' program.id %}">Толық жұмыс дәптері (24 бет)</a>
+        </div>
+        <p class="eyebrow">7 күндік практикум · {{ day.number }}-күн</p>
+        <h1>{{ day.title }}</h1>
+        <p class="section-intro">{{ day.goal }}</p>
+        <blockquote class="daily-affirmation">«{{ day.affirmation }}»</blockquote>
+        <p class="journal-privacy">Жауаптарың осы аккаунтта жеке сақталады. Кез келген сұрақты өткізіп жіберуге болады.</p>
+
+        <form class="journal-form" method="post">
+            {% csrf_token %}
+            {% for group in form.prompt_groups %}
+                <section class="journal-group">
+                    {% if group.repeated %}<h2>{{ group.label }}</h2>{% endif %}
+                    {% if group.help_text %}<p class="field-help">{{ group.help_text }}</p>{% endif %}
+                    {% for field in group.fields %}
+                        <div class="journal-field{% if group.repeated %} journal-field-compact{% endif %}">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.help_text %}<p class="field-help">{{ field.help_text }}</p>{% endif %}
+                            {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                        </div>
+                    {% endfor %}
+                </section>
+            {% endfor %}
+            <div class="journal-actions">
+                <button class="button button-secondary" type="submit" name="action" value="save">Жауаптарды сақтау</button>
+                <button class="button" type="submit" name="action" value="complete">
+                    {% if progress.completed_at %}Күн орындалды{% else %}Күнді аяқтадым{% endif %}
+                </button>
+            </div>
+        </form>
+
+        <aside class="practice-card">
+            <h2>{{ day.practice_title }}</h2>
+            <p>{{ day.practice }}</p>
+        </aside>
+
+        <nav class="day-navigation" aria-label="Күндер арасында өту">
+            {% if previous_day %}
+                <a class="text-link" href="{% url 'program_day' program.id previous_day %}">← Алдыңғы күн</a>
+            {% else %}
+                <span></span>
+            {% endif %}
+            {% if next_day and progress.completed_at %}
+                <a class="button button-small" href="{% url 'program_day' program.id next_day %}">Келесі күн →</a>
+            {% elif next_day %}
+                <span class="day-lock-note">Келесі күн осы күнді аяқтаған соң ашылады.</span>
+            {% else %}
+                <a class="text-link" href="{% url 'open_program' program.id %}">Бағдарламаға оралу →</a>
+            {% endif %}
+        </nav>
+        <p class="disclaimer">{{ disclaimer }}</p>
+    </section>
+{% endblock %}
